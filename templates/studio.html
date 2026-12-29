@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Studio | Inc & Ace</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800&display=swap');
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:#080d20;
+    color:white;
+    font-family:Inter,sans-serif;
+}
+
+header {
+    padding:15px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#050a18;
+    border-bottom:2px solid #263b69;
+}
+
+header img { width:45px;height:45px;object-fit:contain; }
+
+a { color:#ff700b;text-decoration:none;font-weight:700; }
+
+main { padding:35px 5%; }
+
+h1 {
+    font-family:"Press Start 2P";
+    font-size:20px;
+    line-height:1.7;
+}
+
+.layout {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.panel {
+    background:#111c39;
+    border:1px solid #263b69;
+    border-radius:12px;
+    padding:22px;
+}
+
+label {
+    display:block;
+    color:#aebbd5;
+    font-size:13px;
+    font-weight:700;
+    margin:14px 0 6px;
+}
+
+input,select {
+    width:100%;
+    padding:11px;
+    border:1px solid #344b78;
+    background:#080d20;
+    color:white;
+    border-radius:6px;
+}
+
+canvas {
+    width:100%;
+    max-width:320px;
+    aspect-ratio:1;
+    background:white;
+    image-rendering:pixelated;
+    border:4px solid #344b78;
+    touch-action:none;
+}
+
+.palette {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:12px 0;
+}
+
+.swatch {
+    width:29px;
+    height:29px;
+    border:2px solid white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button {
+    padding:12px 16px;
+    border:0;
+    border-radius:6px;
+    background:#ff700b;
+    color:#111;
+    font-weight:800;
+    cursor:pointer;
+    margin:5px 5px 5px 0;
+}
+
+.card {
+    max-width:340px;
+    background:#f5edda;
+    color:#111;
+    padding:13px;
+    border:7px solid #17213c;
+    border-radius:12px;
+}
+
+.card-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    border-bottom:3px solid #17213c;
+    padding-bottom:10px;
+}
+
+.card-top h2 {
+    font-size:18px;
+    margin:0;
+}
+
+.edition {
+    font-size:10px;
+    background:#0755f5;
+    color:white;
+    padding:5px;
+    border-radius:4px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.card canvas {
+    width:100%;
+    max-width:none;
+    margin:10px 0;
+    border:2px solid #17213c;
+}
+
+.attack {
+    border-top:2px solid #17213c;
+    padding:13px 3px;
+    font-weight:800;
+    display:flex;
+    justify-content:space-between;
+}
+
+.custom-stamp {
+    margin-top:10px;
+    border:2px dashed #ff700b;
+    color:#e45b00;
+    text-align:center;
+    font-weight:900;
+    letter-spacing:4px;
+    padding:7px;
+    transform:rotate(-2deg);
+}
+
+.notice {
+    color:#aebbd5;
+    font-size:13px;
+    line-height:1.6;
+}
+
+@media(max-width:750px) {
+    .layout { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <img src="/static/logo.webp" alt="Inc & Ace logo">
+    </div>
+    <a href="/">← BACK TO SHOP</a>
+</header>
+
+<main>
+    <h1>CARD STUDIO</h1>
+    <p class="notice">
+        Create your own card. Customer-created cards receive
+        a permanent CUSTOM stamp.
+    </p>
+
+    <div class="layout">
+
+        <div class="panel">
+            <h2>YOUR CARD</h2>
+
+            <label>Card name</label>
+            <input id="name" maxlength="28" value="Pixel Creature">
+
+            <label>Edition</label>
+            <select id="edition">
+                <option value="STANDARD">STANDARD</option>
+                <option value="PRO">PRO</option>
+            </select>
+
+            <label>Health points</label>
+            <input id="hp" type="number" value="10" min="10" max="9999">
+
+            <p class="notice" id="hpRule">
+                STANDARD cards need at least 10 HP.
+            </p>
+
+            <label>Type</label>
+            <select id="type">
+                <option>Fire</option>
+                <option>Water</option>
+                <option>Grass</option>
+                <option>Electric</option>
+                <option>Earth</option>
+                <option>Air</option>
+                <option>Dark</option>
+                <option>Light</option>
+                <option>Normal</option>
+            </select>
+
+            <label>First attack</label>
+            <input id="attack1" maxlength="30" value="Pixel Blast">
+
+            <label>First attack damage</label>
+            <input id="damage1" type="number" min="0" max="9999" value="20">
+
+            <label>Second attack</label>
+            <input id="attack2" maxlength="30" value="Mega Pixel">
+
+            <label>Second attack damage</label>
+            <input id="damage2" type="number" min="0" max="9999" value="40">
+
+            <label>Drawing</label>
+            <canvas id="drawing" width="160" height="160"></canvas>
+
+            <div class="palette" id="palette"></div>
+
+            <button onclick="clearDrawing()">CLEAR DRAWING</button>
+            <button onclick="saveCard()">SAVE CUSTOM CARD</button>
+
+            <p class="notice" id="status"></p>
+        </div>
+
+        <div class="panel">
+            <h2>LIVE PREVIEW</h2>
+
+            <div class="card" id="card">
+                <div class="card-top">
+                    <h2 id="pName">Pixel Creature</h2>
+                    <span class="edition" id="pEdition">STANDARD</span>
+                </div>
+
+                <p>
+                    <b id="pHP">10 HP</b>
+                    · <span id="pType">Fire</span>
+                </p>
+
+                <canvas id="preview" width="160" height="160"></canvas>
+
+                <div class="attack">
+                    <span id="pAttack1">Pixel Blast</span>
+                    <span id="pDamage1">20</span>
+                </div>
+
+                <div class="attack">
+                    <span id="pAttack2">Mega Pixel</span>
+                    <span id="pDamage2">40</span>
+                </div>
+
+                <div class="custom-stamp">CUSTOM</div>
+            </div>
+
+            <p class="notice">
+                The CUSTOM stamp distinguishes customer designs
+                from official Inc & Ace releases.
+            </p>
+        </div>
+
+    </div>
+</main>
+
+<script>
+const drawing = document.getElementById("drawing");
+const ctx = drawing.getContext("2d");
+const preview = document.getElementById("preview");
+const pctx = preview.getContext("2d");
+
+const colors = [
+    "#000000","#ffffff","#ff0000","#ff700b",
+    "#ffe600","#00b85b","#0755f5","#8b5cf6",
+    "#ff78b7","#754321","#888888","#00c9d8"
+];
+
+let color = "#000000";
+let painting = false;
+
+ctx.fillStyle = "white";
+ctx.fillRect(0,0,160,160);
+
+colors.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "swatch";
+    b.style.background = c;
+    b.onclick = () => color = c;
+    document.getElementById("palette").appendChild(b);
+});
+
+function paint(e) {
+    const rect = drawing.getBoundingClientRect();
+    const x = Math.floor((e.clientX - rect.left) / rect.width * 160);
+    const y = Math.floor((e.clientY - rect.top) / rect.height * 160);
+    const size = 8;
+
+    ctx.fillStyle = color;
+    ctx.fillRect(
+        Math.floor(x / size) * size,
+        Math.floor(y / size) * size,
+        size,size
+    );
+
+    update();
+}
+
+drawing.addEventListener("pointerdown", e => {
+    painting = true;
+    drawing.setPointerCapture(e.pointerId);
+    paint(e);
+});
+
+drawing.addEventListener("pointermove", e => {
+    if (painting) paint(e);
+});
+
+drawing.addEventListener("pointerup", () => painting = false);
+drawing.addEventListener("pointercancel", () => painting = false);
+
+function clearDrawing() {
+    ctx.fillStyle = "white";
+    ctx.fillRect(0,0,160,160);
+    update();
+}
+
+function minimum() {
+    return document.getElementById("edition").value === "PRO" ? 100 : 10;
+}
+
+function update() {
+    const edition = document.getElementById("edition").value;
+    const min = minimum();
+    const hp = document.getElementById("hp");
+
+    hp.min = min;
+
+    if (Number(hp.value) < min) hp.value = min;
+
+    document.getElementById("hpRule").textContent =
+        edition + " cards need at least " + min + " HP.";
+
+    document.getElementById("pName").textContent =
+        document.getElementById("name").value || "Unnamed";
+
+    document.getElementById("pEdition").textContent = edition;
+
+    document.getElementById("pHP").textContent = hp.value + " HP";
+
+    document.getElementById("pType").textContent =
+        document.getElementById("type").value;
+
+    document.getElementById("pAttack1").textContent =
+        document.getElementById("attack1").value;
+
+    document.getElementById("pDamage1").textContent =
+        document.getElementById("damage1").value;
+
+    document.getElementById("pAttack2").textContent =
+        document.getElementById("attack2").value;
+
+    document.getElementById("pDamage2").textContent =
+        document.getElementById("damage2").value;
+
+    pctx.clearRect(0,0,160,160);
+    pctx.drawImage(drawing,0,0);
+}
+
+document.querySelectorAll("input,select").forEach(el => {
+    el.addEventListener("input",update);
+    el.addEventListener("change",update);
+});
+
+async function saveCard() {
+    const status = document.getElementById("status");
+    const hp = Number(document.getElementById("hp").value);
+    const min = minimum();
+
+    if (hp < min) {
+        status.textContent = "This edition needs at least " + min + " HP.";
+        return;
+    }
+
+    if (!document.getElementById("name").value.trim()) {
+        status.textContent = "Give your card a name first.";
+        return;
+    }
+
+    status.textContent = "Saving your card...";
+
+    const data = {
+        name:document.getElementById("name").value,
+        edition:document.getElementById("edition").value,
+        hp:hp,
+        type:document.getElementById("type").value,
+        attack1:document.getElementById("attack1").value,
+        damage1:document.getElementById("damage1").value,
+        attack2:document.getElementById("attack2").value,
+        damage2:document.getElementById("damage2").value,
+        artwork:drawing.toDataURL("image/png")
+    };
+
+    try {
+        const response = await fetch("/api/cards", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            status.textContent = result.error || "Couldn't save card.";
+            return;
+        }
+
+        status.textContent = "CUSTOM CARD SAVED! Card #" + result.id;
+
+    } catch {
+        status.textContent = "Couldn't connect to the server.";
+    }
+}
+
+update();
+</script>
+
+</body>
+</html>

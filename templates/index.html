@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inc & Ace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #11131a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 6%;
+    background: #191c26;
+    border-bottom: 2px solid #292e3b;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffad43;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 55px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin: 0 0 12px;
+}
+
+.hero p {
+    color: #aab0c0;
+}
+
+section {
+    padding: 35px 6%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.shop {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: #1c202c;
+    border: 1px solid #343a4b;
+    border-radius: 13px;
+    padding: 18px;
+    text-align: center;
+}
+
+.pack {
+    width: 100%;
+    max-width: 210px;
+    height: 245px;
+    margin: 0 auto 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #777;
+    box-shadow: 0 8px 20px #0007;
+}
+
+.standard-pack {
+    background: #858b95;
+    border-color: #b7bdc8;
+}
+
+.pro-pack {
+    background: linear-gradient(
+        120deg,
+        red, orange, yellow, lime,
+        cyan, blue, violet, red
+    );
+    background-size: 400% 400%;
+    animation: rainbow 5s linear infinite;
+    border-color: white;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}
+
+.pixel-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: .2;
+    background-image:
+        linear-gradient(#000 1px, transparent 1px),
+        linear-gradient(90deg, #000 1px, transparent 1px);
+    background-size: 12px 12px;
+}
+
+.pack-logo {
+    position: relative;
+    z-index: 2;
+    width: 105px;
+    height: 105px;
+    background: #171a23;
+    border: 3px solid white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 3px 3px #000;
+}
+
+.pack-label {
+    position: absolute;
+    bottom: 12px;
+    z-index: 2;
+    color: white;
+    font-weight: bold;
+    text-shadow: 2px 2px #000;
+    letter-spacing: 2px;
+}
+
+.product h3 {
+    font-size: 22px;
+}
+
+.product p {
+    color: #aab0c0;
+    font-size: 14px;
+}
+
+.price {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    background: #ffad43;
+    color: #171717;
+    font-weight: bold;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #ffc36d;
+}
+
+.info {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    color: #aab0c0;
+    line-height: 1.7;
+}
+
+.blob {
+    max-width: 550px;
+    margin: auto;
+    background: #1c202c;
+    border: 1px solid #343a4b;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+#chat {
+    height: 180px;
+    overflow-y: auto;
+    background: #11131a;
+    border-radius: 7px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.chat-row {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #343a4b;
+    border-radius: 7px;
+    background: #11131a;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777f90;
+    border-top: 1px solid #292e3b;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .shop {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">♠ Inc & Ace</div>
+
+    <nav>
+        <a href="#shop">SHOP</a>
+        <a href="#editions">EDITIONS</a>
+        <a href="/studio">CARD STUDIO</a>
+        <a href="#blob">BLOB</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>INC & ACE</h1>
+    <p>Collect. Create. Trade.</p>
+</div>
+
+<section id="shop">
+    <h2 class="section-title">Card Packs</h2>
+
+    <div class="shop">
+
+        <div class="product">
+            <div class="pack standard-pack">
+                <div class="pixel-pattern"></div>
+                <div class="pack-logo">♠</div>
+                <div class="pack-label">STANDARD</div>
+            </div>
+
+            <h3>Card Packs</h3>
+            <p>Standard Inc & Ace cards.</p>
+            <div class="price">$5.00</div>
+            <button onclick="checkoutNotice()">
+                BUY PACK
+            </button>
+        </div>
+
+        <div class="product">
+            <div class="pack pro-pack">
+                <div class="pixel-pattern"></div>
+                <div class="pack-logo">♠</div>
+                <div class="pack-label">PRO</div>
+            </div>
+
+            <h3>Pro Card Packs</h3>
+            <p>Premium PRO Inc & Ace cards.</p>
+            <div class="price">$15.00</div>
+            <button onclick="checkoutNotice()">
+                BUY PRO PACK
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section id="editions">
+    <h2 class="section-title">Editions</h2>
+
+    <div class="info">
+        <p><strong>STANDARD</strong> cards have a minimum of 10 HP.</p>
+        <p><strong>PRO</strong> cards have a minimum of 100 HP.</p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Make Your Own Cards</h2>
+
+    <div class="info">
+        <p>
+            Design your own pixel-art trading cards in Card Studio.
+            Customer-created cards are marked CUSTOM.
+        </p>
+
+        <a href="/studio">
+            <button>OPEN CARD STUDIO</button>
+        </a>
+    </div>
+</section>
+
+<section id="blob">
+    <h2 class="section-title">Talk to Blob</h2>
+
+    <div class="blob">
+        <div id="chat">
+            <p><strong>Blob:</strong> Hey! Got a card idea?</p>
+        </div>
+
+        <div class="chat-row">
+            <input
+                id="message"
+                type="text"
+                placeholder="Tell Blob your card idea..."
+                maxlength="2000"
+            >
+
+            <button onclick="sendMessage()">SEND</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    Inc & Ace © 2026
+</footer>
+
+<script>
+function checkoutNotice() {
+    alert(
+        "Inc & Ace checkout is coming soon! " +
+        "No payment has been taken."
+    );
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+async function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const userLine = document.createElement("p");
+    userLine.innerHTML =
+        "<strong>You:</strong> " + escapeHTML(message);
+
+    chat.appendChild(userLine);
+
+    input.value = "";
+
+    const loading = document.createElement("p");
+    loading.innerHTML = "<strong>Blob:</strong> Thinking...";
+    chat.appendChild(loading);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const response = await fetch("/api/blob", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        loading.innerHTML =
+            "<strong>Blob:</strong> " +
+            escapeHTML(data.reply || "Blob is unavailable.");
+
+    } catch (error) {
+        loading.innerHTML =
+            "<strong>Blob:</strong> Couldn't connect!";
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+document.getElementById("message").addEventListener(
+    "keydown",
+    event => {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+);
+</script>
+
+</body>
+</html>
